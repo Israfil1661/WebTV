@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Live TV Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<!-- ===== CHANNEL LIST ===== -->
+<div id="channelList">
+    <div class="channel-header">
+        <div class="header-left">
+            <span class="header-logo">📡</span>
+            <span class="header-title">Channel List</span>
+        </div>
+        <div class="search-wrapper">
+            <button id="searchToggleBtn" class="search-toggle">🔍</button>
+            <input type="text" id="searchBox" class="search-input" placeholder="Search by number or name...">
+        </div>
+    </div>
+    <div id="channelContainer"></div>
+</div>
+
+<!-- ===== FULLSCREEN PLAYER ===== -->
+<div id="playerContainer">
+    <video id="videoPlayer" playsinline preload="metadata"></video>
+    
+    <div id="noSignalOverlay">
+        <div class="satellite-dish">
+            <div class="dish"></div>
+            <div class="stand"></div>
+            <div class="signal-wave"></div>
+        </div>
+        <div class="no-signal-text">📡 Signal Lost</div>
+        <div class="sub-text">Unable to connect to satellite</div>
+    </div>
+
+    <div id="loadingOverlay">⏳ Loading...</div>
+    <div id="topBar">📺 <span id="channelName">Channel</span></div>
+    
+    <div id="controls">
+        <button id="backBtn" class="ctrl-btn">←</button>
+        <button id="playBtn" class="ctrl-btn">▶</button>
+        <button id="fullscreenBtn" class="ctrl-btn">⛶</button>
+        <button id="settingsBtn" class="ctrl-btn">⚙️</button>
+    </div>
+
+    <div id="settingsPanel">
+        <div class="settings-header">
+            <span>⚙️ Settings</span>
+            <button id="closeSettings" class="close-btn">✕</button>
+        </div>
+        <div class="settings-content">
+            <div class="setting-item">
+                <label>Aspect Ratio</label>
+                <select id="aspectRatio">
+                    <option value="default">Default</option>
+                    <option value="16:9">16:9</option>
+                    <option value="4:3">4:3</option>
+                    <option value="21:9">21:9</option>
+                    <option value="fill">Fill Screen</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>Volume</label>
+                <input type="range" id="volumeSlider" min="0" max="100" value="80">
+                <span id="volumeValue">80%</span>
+            </div>
+            <div class="setting-item">
+                <label>Brightness</label>
+                <input type="range" id="brightnessSlider" min="10" max="100" value="90">
+                <span id="brightnessValue">90%</span>
+            </div>
+            <div class="setting-item">
+                <label>Playback Speed</label>
+                <select id="playbackSpeed">
+                    <option value="0.5">0.5×</option>
+                    <option value="0.75">0.75×</option>
+                    <option value="1.0" selected>1.0×</option>
+                    <option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2.0">2.0×</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>Smart Enhance</label>
+                <button id="smartEnhance" class="toggle-btn">🔘 Off</button>
+            </div>
+            <div class="setting-item">
+                <label>Decoder Modes</label>
+                <select id="decoderMode">
+                    <option value="auto">Auto</option>
+                    <option value="software">Software</option>
+                    <option value="hardware">Hardware</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label>Background Play</label>
+                <button id="backgroundPlay" class="toggle-btn">🔘 Off</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script src="script.js"></script>
+</body>
+</html>
